@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ご成婚までの流れ｜結び処 凛</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --rose:#c8405a;--rose-lt:#e8849a;--blush:#f5dde3;--blush-lt:#fdf4f6;
+  --mauve:#b890b0;--mauve-lt:#e8d8f0;--gold:#c09050;--gold-lt:#e8d090;
+  --ink:#2a1820;--ink-mid:#5a3848;--cream:#fdf8f4;--cream-dk:#f5ede6;--white:#ffffff;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);font-family:'Noto Sans JP',sans-serif;color:var(--ink);line-height:1.8;overflow-x:hidden;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.5;}100%{transform:scale(1.4);opacity:0;}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes petaldrop{0%{opacity:0;transform:translateY(-20px) rotate(0deg);}100%{opacity:.5;transform:translateY(0) rotate(20deg);}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;}
+
+/* ══ HEADER ══ */
+.header{background:var(--white);border-bottom:1px solid rgba(200,160,170,.18);padding:14px 24px;text-align:center;position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
+.header-logo{font-family:'Noto Serif JP',serif;font-size:14px;letter-spacing:.45em;color:var(--ink);font-weight:300;}
+.header-logo span{color:var(--rose);}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:72px 24px 56px;text-align:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 15%,rgba(232,132,154,.18) 0%,transparent 50%),
+    radial-gradient(ellipse at 10% 80%,rgba(184,144,176,.14) 0%,transparent 48%),
+    radial-gradient(ellipse at 50% 50%,#fdf8f4 0%,#f8ede6 100%);
+}
+/* 円相装飾 */
+.hero-enso{position:absolute;border-radius:50%;pointer-events:none;}
+.enso1{width:480px;height:480px;top:-120px;right:-110px;border:1px solid rgba(192,144,80,.12);}
+.enso2{width:280px;height:280px;bottom:-80px;left:-70px;border:1px solid rgba(200,120,140,.1);}
+.enso3{width:160px;height:160px;top:55px;left:18px;border:1px solid rgba(192,144,80,.14);}
+
+/* 桜の花びら装飾 */
+.sakura{position:absolute;pointer-events:none;}
+
+.hero-mon{width:76px;height:76px;margin:0 auto 22px;animation:float 5s ease-in-out infinite;}
+.hero-eyebrow{font-size:9px;letter-spacing:.55em;color:var(--gold);margin-bottom:10px;}
+.hero-sub-catch{font-family:'Noto Serif JP',serif;font-size:clamp(11px,2.8vw,13px);letter-spacing:.25em;color:var(--rose);margin-bottom:16px;font-weight:300;}
+.hero-title{font-family:'Noto Serif JP',serif;font-size:clamp(24px,6vw,40px);font-weight:400;line-height:1.6;margin-bottom:12px;}
+.hero-title em{font-style:normal;color:var(--rose);}
+.hero-divider{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 28px;}
+.hero-lead{font-size:13px;color:var(--ink-mid);line-height:2.2;margin-bottom:36px;max-width:440px;}
+
+/* ══ 概要ピル ══ */
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:0;}
+.hero-pill{background:var(--white);border:1px solid rgba(200,160,170,.3);border-radius:50px;padding:7px 16px;font-size:11px;color:var(--ink-mid);letter-spacing:.08em;}
+.hero-pill em{font-style:normal;color:var(--rose);}
+
+/* 装飾 */
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;margin:18px auto;}
+.ol{width:40px;height:.5px;background:linear-gradient(90deg,transparent,var(--gold));}
+.ol.r{background:linear-gradient(90deg,var(--gold),transparent);}
+.od{width:4px;height:4px;background:var(--gold);transform:rotate(45deg);opacity:.7;}
+
+/* 共通 */
+.sec-eyebrow{font-size:9px;letter-spacing:.55em;color:var(--gold);text-align:center;margin-bottom:10px;}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:clamp(19px,4.5vw,26px);text-align:center;line-height:1.7;margin-bottom:14px;}
+.sec-title em{font-style:normal;color:var(--rose);}
+.sec-lead{font-size:13px;color:var(--ink-mid);text-align:center;line-height:2.1;margin-bottom:0;}
+
+/* ══ FLOW SECTION ══ */
+.flow-sec{padding:72px 0 80px;background:var(--cream);}
+.flow-inner{max-width:680px;margin:0 auto;padding:0 20px;}
+
+/* ステップ共通 */
+.step-block{
+  position:relative;
+  margin-bottom:0;
+}
+
+/* ステップ間のコネクター */
+.step-connector{
+  display:flex;flex-direction:column;align-items:center;
+  padding:12px 0;
+  position:relative;z-index:1;
+}
+.connector-line{width:1px;height:36px;background:linear-gradient(180deg,var(--rose-lt),var(--mauve));opacity:.5;}
+.connector-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.6;margin:3px 0;}
+
+/* ステップカード */
+.step-card{
+  background:var(--white);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 6px 32px rgba(180,80,100,.08),0 2px 8px rgba(0,0,0,.04);
+  border:1px solid rgba(200,160,170,.15);
+  position:relative;
+}
+
+/* ステップヘッダー */
+.step-head{
+  padding:28px 28px 22px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-start;gap:18px;
+}
+.step-head-s01{background:linear-gradient(135deg,#fdf4f6 0%,#f8e4ec 100%);}
+.step-head-s02{background:linear-gradient(135deg,#fdf8f0 0%,#f5e8d4 100%);}
+.step-head-s03{background:linear-gradient(135deg,#fdf0f4 0%,#f0d8e8 100%);}
+.step-head-s04{background:linear-gradient(135deg,#f8f0fa 0%,#ead8f0 100%);}
+.step-head-s05{background:linear-gradient(135deg,#f0f4fa 0%,#d8e4f4 100%);}
+.step-head-s06{background:linear-gradient(135deg,#f0faf4 0%,#d4ede0 100%);}
+
+/* ステップ番号バッジ */
+.step-badge{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;color:white;
+  box-shadow:0 4px 14px rgba(200,64,90,.3);
+}
+.badge-s01{background:linear-gradient(135deg,#e8849a,#c8405a);}
+.badge-s02{background:linear-gradient(135deg,#d4a870,#c09050);}
+.badge-s03{background:linear-gradient(135deg,#d898b8,#c8609a);}
+.badge-s04{background:linear-gradient(135deg,#c0a0c8,#9870b0);}
+.badge-s05{background:linear-gradient(135deg,#90a8c8,#6080a8);}
+.badge-s06{background:linear-gradient(135deg,#80b898,#508870);}
+.step-badge-en{font-size:7px;letter-spacing:.15em;opacity:.85;font-family:'Noto Sans JP',sans-serif;}
+.step-badge-num{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:500;line-height:1;}
+
+.step-head-text{}
+.step-label{font-size:8.5px;letter-spacing:.45em;color:var(--gold);margin-bottom:6px;}
+.step-name{font-family:'Noto Serif JP',serif;font-size:clamp(16px,4vw,20px);color:var(--ink);line-height:1.4;margin-bottom:0;}
+
+/* SVGイラストエリア */
+.step-illust{
+  position:absolute;right:16px;bottom:12px;
+  opacity:.12;pointer-events:none;
+}
+
+/* ステップボディ */
+.step-body{padding:24px 28px 28px;}
+.step-desc{font-size:13px;color:var(--ink-mid);line-height:2.1;margin-bottom:18px;}
+.step-desc em{font-style:normal;color:var(--rose);font-weight:500;}
+
+/* ポイント・サポートリスト */
+.step-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:16px;}
+.step-list li{font-size:12.5px;color:var(--ink-mid);display:flex;align-items:flex-start;gap:10px;line-height:1.75;}
+.step-list li .bullet{width:20px;height:20px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;margin-top:1px;}
+
+/* タグ */
+.step-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.step-tag{font-size:9.5px;letter-spacing:.1em;padding:3px 11px;border-radius:20px;}
+.tag-rose{background:var(--blush);color:var(--rose);}
+.tag-gold{background:rgba(192,144,80,.12);color:var(--gold);}
+.tag-mauve{background:var(--mauve-lt);color:var(--mauve);}
+.tag-green{background:rgba(80,136,112,.1);color:#508870;}
+
+/* 恋愛コンサルバナー */
+.consul-banner{
+  background:linear-gradient(135deg,rgba(200,64,90,.08),rgba(184,144,176,.1));
+  border:1px solid rgba(200,120,140,.2);
+  border-radius:12px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  margin-top:14px;
+}
+.consul-icon{font-size:20px;flex-shrink:0;}
+.consul-text{font-size:12px;color:var(--ink-mid);line-height:1.7;}
+.consul-text strong{color:var(--rose);}
+
+/* ══ 活動期間 ══ */
+.period-sec{padding:60px 24px;background:var(--white);}
+.period-inner{max-width:600px;margin:0 auto;}
+.period-card{background:var(--cream);border-radius:18px;padding:28px 24px;border:1px solid rgba(200,160,170,.15);margin-top:28px;}
+.period-bar-wrap{margin:16px 0 10px;}
+.period-bar-bg{height:8px;background:var(--blush);border-radius:4px;overflow:hidden;}
+.period-bar-fill{height:100%;width:65%;background:linear-gradient(90deg,var(--rose),var(--mauve),var(--gold));border-radius:4px;}
+.period-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-mid);margin-top:6px;}
+.period-items{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+.period-item{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-mid);}
+.pdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.pdot-rose{background:var(--rose);}
+.pdot-mauve{background:var(--mauve);}
+.pdot-gold{background:var(--gold);}
+.period-note{font-size:10.5px;color:#b0a098;text-align:center;margin-top:14px;line-height:1.9;}
+
+/* ══ 安心ポイント ══ */
+.trust-sec{padding:60px 24px;background:var(--cream-dk);}
+.trust-inner{max-width:600px;margin:0 auto;}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;}
+@media(max-width:420px){.trust-grid{grid-template-columns:1fr;}}
+.trust-card{background:var(--white);border-radius:14px;padding:20px 16px;border:1px solid rgba(200,160,170,.15);box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.trust-emoji{font-size:24px;margin-bottom:8px;}
+.trust-title{font-family:'Noto Serif JP',serif;font-size:13.5px;color:var(--ink);margin-bottom:5px;}
+.trust-body{font-size:11.5px;color:var(--ink-mid);line-height:1.85;}
+
+/* ══ 最後のメッセージ ══ */
+.closing-sec{
+  padding:72px 24px 80px;
+  background:var(--ink);
+  position:relative;overflow:hidden;text-align:center;
+}
+.closing-sec::before{content:'凛';position:absolute;font-family:'Noto Serif JP',serif;font-size:280px;font-weight:700;color:rgba(255,255,255,.02);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.closing-enso{position:absolute;border-radius:50%;pointer-events:none;}
+.ce1{width:380px;height:380px;top:-100px;right:-90px;border:1px solid rgba(192,144,80,.07);}
+.ce2{width:220px;height:220px;bottom:-55px;left:-55px;border:1px solid rgba(200,120,140,.07);}
+.closing-inner{max-width:500px;margin:0 auto;position:relative;z-index:1;}
+.closing-eyebrow{font-size:9px;letter-spacing:.55em;color:var(--gold-lt);margin-bottom:12px;}
+.closing-title{font-family:'Noto Serif JP',serif;font-size:clamp(17px,4.5vw,24px);color:var(--white);line-height:2;margin-bottom:10px;}
+.closing-title em{font-style:normal;color:var(--gold-lt);}
+.closing-body{font-size:13px;color:rgba(255,255,255,.5);line-height:2.2;margin-bottom:36px;}
+.c-ol{background:linear-gradient(90deg,transparent,rgba(232,208,144,.4));}
+.c-ol.r{background:linear-gradient(90deg,rgba(232,208,144,.4),transparent);}
+.c-od{background:var(--gold-lt);}
+
+/* CTAボタン */
+.cta-btn{
+  display:block;width:100%;max-width:360px;margin:0 auto 12px;
+  background:linear-gradient(135deg,#c8405a 0%,#d86080 50%,#c8405a 100%);
+  background-size:200% auto;color:white;border:none;text-decoration:none;
+  font-family:'Noto Serif JP',serif;font-size:clamp(14px,4vw,17px);
+  letter-spacing:.15em;padding:20px 24px;border-radius:50px;cursor:pointer;
+  position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(200,64,90,.4);
+  transition:transform .2s,box-shadow .3s;animation:shimmer 3s linear infinite;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(200,64,90,.5);}
+.cta-btn-pulse{position:absolute;inset:0;border-radius:50px;border:2px solid rgba(200,64,90,.4);animation:pulse-ring 2s ease-out infinite;pointer-events:none;}
+.cta-btn-sub{font-size:10px;opacity:.85;display:block;letter-spacing:.2em;margin-top:4px;}
+.cta-btn-line{
+  display:block;width:100%;max-width:360px;margin:0 auto;
+  background:#06C755;color:white;border:none;text-decoration:none;
+  font-family:'Noto Serif JP',serif;font-size:clamp(14px,4vw,16px);
+  letter-spacing:.12em;padding:18px 24px;border-radius:50px;
+  position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(6,199,85,.35);
+  transition:transform .2s,box-shadow .3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.cta-btn-line:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(6,199,85,.45);}
+.cta-note{font-size:10.5px;color:rgba(255,255,255,.25);margin-top:14px;line-height:1.9;}
+
+footer{background:#1a1010;padding:28px 24px;text-align:center;}
+footer p{font-size:10px;letter-spacing:.35em;color:rgba(255,255,255,.18);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">結び処 <span>凛</span></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-enso enso1"></div>
+  <div class="hero-enso enso2"></div>
+  <div class="hero-enso enso3"></div>
+
+  <!-- 桜SVG装飾 -->
+  <svg class="sakura" style="top:15%;left:6%;width:28px;opacity:.4" viewBox="0 0 32 32" fill="none">
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#f0c0d0" transform="rotate(0 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#f0c0d0" transform="rotate(72 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#f0c0d0" transform="rotate(144 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#f0c0d0" transform="rotate(216 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#f0c0d0" transform="rotate(288 16 16)"/>
+    <circle cx="16" cy="16" r="3" fill="#e8a0b8"/>
+  </svg>
+  <svg class="sakura" style="top:70%;right:8%;width:20px;opacity:.35;animation-delay:2s" viewBox="0 0 32 32" fill="none">
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#e8b8d0" transform="rotate(36 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#e8b8d0" transform="rotate(108 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#e8b8d0" transform="rotate(180 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#e8b8d0" transform="rotate(252 16 16)"/>
+    <ellipse cx="16" cy="16" rx="9" ry="5.5" fill="#e8b8d0" transform="rotate(324 16 16)"/>
+    <circle cx="16" cy="16" r="3" fill="#d090b0"/>
+  </svg>
+
+  <!-- ロゴ紋 -->
+  <div class="hero-mon" style="animation:fadeUp .8s ease forwards,float 5s 1s ease-in-out infinite;opacity:0">
+    <svg viewBox="0 0 80 80" fill="none">
+      <defs>
+        <radialGradient id="hg" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#f0c8d8" stop-opacity=".9"/>
+          <stop offset="45%" stop-color="#d090b0" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#9060a0" stop-opacity=".4"/>
+        </radialGradient>
+      </defs>
+      <circle cx="40" cy="40" r="38" fill="url(#hg)"/>
+      <circle cx="40" cy="40" r="38" stroke="rgba(192,144,80,.35)" stroke-width=".8"/>
+      <circle cx="40" cy="40" r="31" stroke="rgba(192,144,80,.15)" stroke-width=".5"/>
+      <!-- 水引風ライン -->
+      <path d="M20 52 Q30 28 40 24 Q50 20 58 34" stroke="rgba(200,80,100,.2)" stroke-width=".8" fill="none"/>
+      <text x="40" y="52" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="28" font-weight="400" fill="rgba(42,24,32,.85)">凛</text>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow" style="animation:fadeUp .8s .1s ease forwards;opacity:0">STEP TO MARRIAGE</p>
+  <p class="hero-sub-catch" style="animation:fadeUp .8s .18s ease forwards;opacity:0">安心して進められる婚活サポート</p>
+  <h1 class="hero-title" style="animation:fadeUp .8s .26s ease forwards;opacity:0">
+    ご成婚までの<em>流れ</em>
+  </h1>
+  <div class="hero-divider" style="animation:fadeUp .8s .36s ease forwards;opacity:0"></div>
+  <p class="hero-lead" style="animation:fadeUp .8s .44s ease forwards;opacity:0">
+    急かさず、寄り添いながら。<br>
+    ご入会から<strong>半年〜1年</strong>でのご成婚を<br>
+    一緒に目指していきます。
+  </p>
+
+  <div class="hero-pills" style="animation:fadeUp .8s .52s ease forwards;opacity:0">
+    <span class="hero-pill"><em>初心者歓迎</em></span>
+    <span class="hero-pill"><em>再婚相談OK</em></span>
+    <span class="hero-pill"><em>無料相談あり</em></span>
+    <span class="hero-pill"><em>恋愛コンサル提携</em></span>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow-sec">
+  <div class="flow-inner">
+    <p class="sec-eyebrow reveal">6 STEPS</p>
+    <h2 class="sec-title reveal">ご成婚までの<em>6つのステップ</em></h2>
+    <p class="sec-lead reveal" style="margin-bottom:40px">
+      一つひとつ、あなたのペースで。<br>
+      カウンセラーが全行程を伴走します。
+    </p>
+
+    <!-- ══ STEP 01 ══ -->
+    <div class="step-block reveal">
+      <div class="step-card">
+        <div class="step-head step-head-s01">
+          <div class="step-badge badge-s01">
+            <span class="step-badge-en">STEP</span>
+            <span class="step-badge-num">01</span>
+          </div>
+          <div class="step-head-text">
+            <div class="step-label">FIRST CONTACT</div>
+            <div class="step-name">無料相談 ＆<br>ご縁タイプ診断</div>
+          </div>
+          <!-- 桜イラスト -->
+          <svg class="step-illust" width="72" height="72" viewBox="0 0 72 72" fill="none">
+            <circle cx="36" cy="36" r="32" stroke="#c8405a" stroke-width="1"/>
+            <circle cx="36" cy="36" r="22" stroke="#c8405a" stroke-width=".5"/>
+            <ellipse cx="36" cy="36" rx="12" ry="7" fill="#c8405a" transform="rotate(0 36 36)"/>
+            <ellipse cx="36" cy="36" rx="12" ry="7" fill="#c8405a" transform="rotate(72 36 36)"/>
+            <ellipse cx="36" cy="36" rx="12" ry="7" fill="#c8405a" transform="rotate(144 36 36)"/>
+            <ellipse cx="36" cy="36" rx="12" ry="7" fill="#c8405a" transform="rotate(216 36 36)"/>
+            <ellipse cx="36" cy="36" rx="12" ry="7" fill="#c8405a" transform="rotate(288 36 36)"/>
+            <circle cx="36" cy="36" r="6" fill="#c8405a"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <p class="step-desc">
+            まずはLINEを友だち追加して、<em>ご縁タイプ診断（無料・約3分）</em>をお受けください。個性心理學をもとに、あなたらしい婚活スタイルと恋愛傾向を整理します。<br><br>
+            診断後、カウンセラーより現在のお悩みや理想の結婚についてお聞かせいただく無料相談（約60分）へご案内します。
+          </p>
+          <ul class="step-list">
+            <li><span class="bullet">🌸</span>無理な勧誘なし・婚活初心者歓迎</li>
+            <li><span class="bullet">🌸</span>再婚・子連れ婚活のご相談もOK</li>
+            <li><span class="bullet">🌸</span>LINE / オンライン / 対面からお選びいただけます</li>
+          </ul>
+          <div class="step-tags">
+            <span class="step-tag tag-rose">無料・約60分</span>
+            <span class="step-tag tag-gold">個性心理學</span>
+            <span class="step-tag tag-rose">ご縁タイプ診断</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+
+    <!-- ══ STEP 02 ══ -->
+    <div class="step-block reveal">
+      <div class="step-card">
+        <div class="step-head step-head-s02">
+          <div class="step-badge badge-s02">
+            <span class="step-badge-en">STEP</span>
+            <span class="step-badge-num">02</span>
+          </div>
+          <div class="step-head-text">
+            <div class="step-label">ENROLLMENT</div>
+            <div class="step-name">ご入会 ＆<br>プロフィール作成</div>
+          </div>
+          <!-- ノートイラスト -->
+          <svg class="step-illust" width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <rect x="12" y="8" width="36" height="48" rx="4" stroke="#c09050" stroke-width="1.2"/>
+            <line x1="20" y1="20" x2="40" y2="20" stroke="#c09050" stroke-width="1"/>
+            <line x1="20" y1="28" x2="40" y2="28" stroke="#c09050" stroke-width="1"/>
+            <line x1="20" y1="36" x2="32" y2="36" stroke="#c09050" stroke-width="1"/>
+            <line x1="8" y1="16" x2="8" y2="48" stroke="#c09050" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="50" cy="48" r="10" stroke="#c09050" stroke-width="1"/>
+            <path d="M46 48 L48 50 L54 44" stroke="#c09050" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <p class="step-desc">
+            あなたの<em>魅力が伝わるプロフィール</em>を、カウンセラーが丁寧にサポートしながら作成します。第一印象を大切にした写真選びから、心が伝わる自己PRまで一緒に仕上げます。
+          </p>
+          <ul class="step-list">
+            <li><span class="bullet">📸</span>写真スタジオ選定・写真選定サポート</li>
+            <li><span class="bullet">✏️</span>自己PR文の添削・ブラッシュアップ</li>
+            <li><span class="bullet">🎯</span>活動目標とスケジュールの設計</li>
+          </ul>
+          <div class="step-tags">
+            <span class="step-tag tag-gold">プロフィール作成</span>
+            <span class="step-tag tag-rose">写真サポート</span>
+            <span class="step-tag tag-gold">自己PR添削</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+
+    <!-- ══ STEP 03 ══ -->
+    <div class="step-block reveal">
+      <div class="step-card">
+        <div class="step-head step-head-s03">
+          <div class="step-badge badge-s03">
+            <span class="step-badge-en">STEP</span>
+            <span class="step-badge-num">03</span>
+          </div>
+          <div class="step-head-text">
+            <div class="step-label">MATCHING</div>
+            <div class="step-name">お相手探し ＆<br>ご紹介</div>
+          </div>
+          <!-- 赤い糸イラスト -->
+          <svg class="step-illust" width="72" height="72" viewBox="0 0 72 72" fill="none">
+            <circle cx="20" cy="20" r="8" stroke="#c8409a" stroke-width="1"/>
+            <circle cx="52" cy="52" r="8" stroke="#c8409a" stroke-width="1"/>
+            <path d="M25 25 Q36 20 36 36 Q36 52 47 47" stroke="#c8405a" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>
+            <circle cx="36" cy="36" r="4" fill="#c8405a" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <p class="step-desc">
+            条件だけではなく、<em>価値観・人柄・相性</em>を大切にしながらお相手をご紹介します。個性心理學の相性分析と仲人目線を組み合わせた、「なんか違う」が起きにくいマッチングです。
+          </p>
+          <ul class="step-list">
+            <li><span class="bullet">🔮</span>個性心理學による相性分析でご紹介</li>
+            <li><span class="bullet">❤️</span>仲人目線で「本当に合う人」を見極め</li>
+            <li><span class="bullet">💬</span>一人で頑張らない・LINEでいつでも相談</li>
+          </ul>
+          <!-- 恋愛コンサルバナー -->
+          <div class="consul-banner">
+            <span class="consul-icon">💌</span>
+            <div class="consul-text">
+              <strong>お見合い前から恋愛コンサルによるサポートあり</strong><br>
+              「どんな人を選べばいい？」「プロフィールの見方は？」など、お相手探しの段階から専門家が伴走します。
+            </div>
+          </div>
+          <div class="step-tags" style="margin-top:12px">
+            <span class="step-tag tag-gold">個性心理學</span>
+            <span class="step-tag tag-mauve">恋愛コンサル</span>
+            <span class="step-tag tag-rose">相性重視</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+
+    <!-- ══ STEP 04 ══ -->
+    <div class="step-block reveal">
+      <div class="step-card">
+        <div class="step-head step-head-s04">
+          <div class="step-badge badge-s04">
+            <span class="step-badge-en">STEP</span>
+            <span class="step-badge-num">04</span>
+          </div>
+          <div class="step-head-text">
+            <div class="step-label">FIRST DATE &amp; TRIAL</div>
+            <div class="step-name">お見合い ＆<br>仮交際サポート</div>
+          </div>
+          <!-- カフェイラスト -->
+          <svg class="step-illust" width="70" height="70" viewBox="0 0 70 70" fill="none">
+            <rect x="10" y="30" width="28" height="22" rx="3" stroke="#9870b0" stroke-width="1.2"/>
+            <path d="M38 38 Q50 38 50 45 Q50 52 38 52" stroke="#9870b0" stroke-width="1" fill="none"/>
+            <path d="M16 30 Q16 20 24 20 Q32 20 32 30" stroke="#9870b0" stroke-width="1" fill="none"/>
+            <line x1="6" y1="54" x2="50" y2="54" stroke="#9870b0" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <p class="step-desc">
+            カウンセラーが日程・場所の調整をすべて担当。お見合い当日の流れやトークのアドバイスも事前にお伝えします。交際中の<em>LINEや会話のお悩みもいつでもご相談</em>いただけます。
+          </p>
+          <ul class="step-list">
+            <li><span class="bullet">📅</span>お見合いの日程・お店の調整はすべておまかせ</li>
+            <li><span class="bullet">💬</span>LINE返信の添削・デートの進め方サポート</li>
+            <li><span class="bullet">🔄</span>お見合い後の振り返りフォローあり</li>
+          </ul>
+          <div class="consul-banner">
+            <span class="consul-icon">👫</span>
+            <div class="consul-text">
+              <strong>恋愛コンサルと連携したサポート</strong><br>
+              「LINEが続かない」「どう距離を縮めればいい？」など、交際中のリアルな悩みに専門家が答えます。
+            </div>
+          </div>
+          <div class="step-tags" style="margin-top:12px">
+            <span class="step-tag tag-mauve">恋愛コンサル連携</span>
+            <span class="step-tag tag-rose">LINE添削</span>
+            <span class="step-tag tag-gold">当日フォロー</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+
+    <!-- ══ STEP 05 ══ -->
+    <div class="step-block reveal">
+      <div class="step-card">
+        <div class="step-head step-head-s05">
+          <div class="step-badge badge-s05">
+            <span class="step-badge-en">STEP</span>
+            <span class="step-badge-num">05</span>
+          </div>
+          <div class="step-head-text">
+            <div class="step-label">SERIOUS RELATIONSHIP</div>
+            <div class="step-name">真剣交際</div>
+          </div>
+          <!-- 指輪イラスト -->
+          <svg class="step-illust" width="70" height="70" viewBox="0 0 70 70" fill="none">
+            <circle cx="35" cy="38" r="18" stroke="#6080a8" stroke-width="1.2"/>
+            <circle cx="35" cy="38" r="11" stroke="#6080a8" stroke-width=".6"/>
+            <path d="M27 20 L35 10 L43 20" stroke="#6080a8" stroke-width="1" stroke-linejoin="round" fill="none"/>
+            <polygon points="35,10 30,18 40,18" fill="#6080a8" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <p class="step-desc">
+            「この人だ」と感じたら、いよいよ真剣交際へ。結婚を見据えたお付き合いの中で、<em>お互いの価値観や将来像を安心して確認</em>できるよう伴走します。
+          </p>
+          <ul class="step-list">
+            <li><span class="bullet">💍</span>将来設計・ライフプランのご相談</li>
+            <li><span class="bullet">🤝</span>男性・女性心理に寄り添ったアドバイス</li>
+            <li><span class="bullet">💬</span>不安や迷いもカウンセラーに気軽に相談OK</li>
+          </ul>
+          <div class="step-tags">
+            <span class="step-tag tag-rose">将来設計相談</span>
+            <span class="step-tag tag-mauve">男女心理サポート</span>
+            <span class="step-tag tag-gold">プロポーズ相談</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div></div>
+
+    <!-- ══ STEP 06 ══ -->
+    <div class="step-block reveal">
+      <div class="step-card" style="border:1px solid rgba(80,136,112,.25)">
+        <div class="step-head step-head-s06">
+          <div class="step-badge badge-s06">
+            <span class="step-badge-en">STEP</span>
+            <span class="step-badge-num">06</span>
+          </div>
+          <div class="step-head-text">
+            <div class="step-label" style="color:#508870">MARRIAGE &amp; NEW LIFE</div>
+            <div class="step-name">ご成婚 ＆<br>新しい人生へ</div>
+          </div>
+          <!-- 花束イラスト -->
+          <svg class="step-illust" width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <path d="M34 55 Q26 40 22 28 Q20 20 28 18 Q34 16 34 24" stroke="#508870" stroke-width="1.2" fill="none"/>
+            <path d="M34 55 Q42 40 46 28 Q48 20 40 18 Q34 16 34 24" stroke="#508870" stroke-width="1.2" fill="none"/>
+            <circle cx="28" cy="16" r="7" stroke="#508870" stroke-width="1" fill="none"/>
+            <circle cx="40" cy="16" r="7" stroke="#508870" stroke-width="1" fill="none"/>
+            <circle cx="34" cy="10" r="6" stroke="#508870" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <p class="step-desc">
+            ご成婚はゴールではなく、<em>新しい人生の始まり</em>です。提携のプロフェッショナル業者と連携し、新生活に必要なことを丸ごとサポートします。
+          </p>
+          <ul class="step-list">
+            <li><span class="bullet">💐</span>プロポーズ花屋・ジュエリーショップのご紹介</li>
+            <li><span class="bullet">💒</span>結婚式場・オーダースーツのご紹介</li>
+            <li><span class="bullet">🏠</span>引越し業者・住まい相談・FP・保険のご案内</li>
+          </ul>
+          <div class="step-tags">
+            <span class="step-tag tag-green">成婚後サポート</span>
+            <span class="step-tag tag-green">専門家紹介</span>
+            <span class="step-tag tag-green">ワンストップ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 活動期間の目安 -->
+<section class="period-sec">
+  <div class="period-inner">
+    <p class="sec-eyebrow reveal">活動期間の目安</p>
+    <h2 class="sec-title reveal"><em>半年〜1年</em>での<br>ご成婚を目指します</h2>
+    <div class="orn reveal"><div class="ol"></div><div class="od"></div><div class="ol r"></div></div>
+
+    <div class="period-card reveal">
+      <div class="period-title" style="font-size:9px;letter-spacing:.4em;color:var(--gold)">活動開始からご成婚まで（目安）</div>
+      <div class="period-bar-wrap">
+        <div class="period-bar-bg">
+          <div class="period-bar-fill"></div>
+        </div>
+        <div class="period-labels">
+          <span>入会</span>
+          <span>3ヶ月</span>
+          <span>6ヶ月</span>
+          <span>1年</span>
+        </div>
+      </div>
+      <div class="period-items">
+        <div class="period-item"><div class="pdot pdot-rose"></div>お見合い開始：入会から約2〜4週間</div>
+        <div class="period-item"><div class="pdot pdot-mauve"></div>仮交際〜真剣交際：平均2〜4ヶ月</div>
+        <div class="period-item"><div class="pdot pdot-gold"></div>ご成婚：平均6ヶ月〜1年を目指す</div>
+      </div>
+      <p class="period-note">
+        ※ 出会いのタイミングによって異なります<br>
+        ※ 焦らず、あなたのペースを大切にします
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 安心ポイント -->
+<section class="trust-sec">
+  <div class="trust-inner">
+    <p class="sec-eyebrow reveal">安心してください</p>
+    <h2 class="sec-title reveal">結び処 凛が<em>寄り添う</em>理由</h2>
+    <div class="orn reveal"><div class="ol"></div><div class="od"></div><div class="ol r"></div></div>
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <div class="trust-emoji">🔮</div>
+        <div class="trust-title">自己理解から始める</div>
+        <div class="trust-body">個性心理學で「本当に合う人」を分析。条件より相性を重視したご紹介を行います。</div>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-emoji">💌</div>
+        <div class="trust-title">お見合い前からコンサル</div>
+        <div class="trust-body">恋愛コンサルタントがお相手探しの段階から伴走。「どう選ぶか」から一緒に考えます。</div>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-emoji">💬</div>
+        <div class="trust-title">LINEでいつでも相談</div>
+        <div class="trust-body">活動中の不安や悩みは、LINEでカウンセラーにいつでも相談できます。</div>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-emoji">🌸</div>
+        <div class="trust-title">成婚後まで続く安心</div>
+        <div class="trust-body">ご成婚後の新生活まで、提携のプロフェッショナル業者と丸ごとサポートします。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 最後のメッセージ + CTA -->
+<section class="closing-sec">
+  <div class="closing-enso ce1"></div>
+  <div class="closing-enso ce2"></div>
+  <div class="closing-inner">
+    <div class="orn reveal" style="margin-bottom:24px">
+      <div class="ol c-ol"></div><div class="od c-od"></div><div class="ol c-ol r"></div>
+    </div>
+
+    <p class="closing-eyebrow reveal">MESSAGE</p>
+    <h2 class="closing-title reveal">
+      ご成婚はゴールではなく、<br>
+      <em>新しい人生の始まり。</em>
+    </h2>
+    <p class="closing-body reveal">
+      結び処 凛では、<br>
+      "その後の幸せ"まで大切にした<br>
+      ご縁づくりを行っています。<br><br>
+      まずは気軽に、<br>
+      一歩踏み出してみてください。🌸
+    </p>
+
+    <div class="orn reveal">
+      <div class="ol c-ol"></div><div class="od c-od"></div><div class="ol c-ol r"></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:32px;max-width:360px;margin-left:auto;margin-right:auto">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6IqNQngTF4kyC8UBfg-GBDhiiSYvYUVKdPT4QQI5De-5HbQ/viewform"
+        class="cta-btn reveal" target="_blank">
+        <div class="cta-btn-pulse"></div>
+        ご縁タイプ診断を受ける
+        <span class="cta-btn-sub">— 無料・約3分 —</span>
+      </a>
+      <a href="https://lin.ee/rnFfv4A" class="cta-btn-line reveal" target="_blank">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="white" fill-opacity=".2"/>
+          <path d="M12 4C7.73 4 4 7.13 4 11c0 3.07 2.05 5.72 5.1 6.84l-.65 2.44 2.83-1.53c.22.03.45.05.72.05 4.27 0 8-3.13 8-7s-3.73-7-8-7z" fill="white"/>
+        </svg>
+        LINEで無料相談する
+      </a>
+    </div>
+
+    <p class="cta-note reveal" style="margin-top:16px">
+      ※ 無理な勧誘は一切ありません<br>
+      ※ 相談だけでも大歓迎です
+    </p>
+
+    <p style="font-family:'Noto Serif JP',serif;font-size:13px;color:rgba(255,255,255,.15);margin-top:44px;letter-spacing:.45em" class="reveal">結び処 凛</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 結び処 凛 MUSUBIDOKORO RIN — All Rights Reserved.</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
